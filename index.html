@@ -3,301 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leprosy Care Hub</title>
+  <title>Tribu Hotel | Splash of Fun</title>
+  <meta name="description" content="Tribu Hotel - a colorful, marine-life utopia with beachfront luxury and ocean conservation experiences." />
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b0f17;
-      --bg-2: #19212d;
-      --text: #e7edf8;
-      --text-muted: #a2afc4;
-      --accent: #44a7d5;
-      --accent-2: #a553d3;
-      --warning: #ffb86c;
-      --shadow: 0 12px 35px rgba(0,0,0,.45);
+      --blue: #00a8f3;
+      --teal: #26d6e3;
+      --pink: #ff6f91;
+      --sand: #f9ecd8;
+      --deep: #061f3e;
+      --light: #f0f8ff;
+      --text: #042a51;
+      --accent: #27a1cc;
+      --shadow: 0 15px 40px rgba(0,0,0,0.22);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      background: radial-gradient(circle at 20% 10%, #2d2f48 0%, var(--bg) 45%, #05080f 100%);
+      font-family: "Poppins", "Segoe UI", sans-serif;
       color: var(--text);
-      font-family: "Segoe UI", Roboto, sans-serif;
-      line-height: 1.5;
+      background: radial-gradient(circle at 30% 10%, #8fe2ff 0%, #78ceff 28%, #59b5e4 58%, #0f5493 100%);
+      min-height: 100vh;
     }
+
+    a { text-decoration: none; color: inherit; }
+
+    .page { max-width: 1240px; margin: 0 auto; padding: 0 18px 40px; }
 
     header {
-      background: linear-gradient(140deg, rgba(77,92,127,0.88), rgba(20,23,31,0.95) 70%);
-      color: #fff;
-      padding: 40px 20px;
-      text-align: center;
-      border-bottom: 1px solid rgba(255,255,255,0.05);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(180deg, rgba(5, 38, 85, 0.92), rgba(5, 38, 85, 0.7));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.14);
     }
-
-    header h1 { margin: 0; font-size: 2.4rem; letter-spacing: 0.02em; }
-    header p { margin: 12px auto; max-width: 740px; color: var(--text-muted); }
 
     nav {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      font-size: 0.95rem;
-      background: rgba(68, 167, 213, 0.35);
-      border: 1px solid rgba(68, 167, 213, 0.45);
-      padding: 8px 14px;
-      border-radius: 8px;
-      transition: transform 0.2s, background 0.25s;
-    }
-
-    nav a:hover { transform: translateY(-2px); background: rgba(68, 167, 213, 0.52); }
-
-    main {
-      max-width: 1080px;
-      margin: 24px auto 40px;
-      padding: 0 16px;
-    }
-
-    .section-card {
-      margin-bottom: 28px;
-      background: linear-gradient(120deg, rgba(25,33,49,0.86), rgba(12,15,23,0.94));
-      border: 1px solid rgba(121, 135, 166, 0.25);
-      border-radius: 14px;
-      box-shadow: var(--shadow);
-      overflow: hidden;
-      padding: 24px;
-    }
-
-    .section-card h2 {
-      margin-top: 0;
-      color: #dceeff;
-      font-size: 1.7rem;
-    }
-
-    .section-card p,
-    .section-card li {
-      color: var(--text-muted);
-    }
-
-    .grid {
-      display: grid;
-      gap: 16px;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      margin-top: 16px;
-    }
-
-    .hospital-card {
-      border: 1px solid rgba(119,144,165,0.3);
-      border-radius: 10px;
-      padding: 14px;
-      background: rgba(19,25,36,0.75);
-      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-      position: relative;
-      overflow: hidden;
-      transition: transform .2s ease;
-    }
-
-    .hospital-card:hover { transform: translateY(-4px); }
-
-    .hospital-card h3 { margin: 0 0 6px; color: #fff; }
-
-    .hospital-card small { color: #82a0c2; }
-
-    .pill {
-      display: inline-block;
-      padding: 4px 8px;
-      margin-right: 6px;
-      margin-top: 8px;
-      background: rgba(164, 83, 211, 0.25);
-      border: 1px solid rgba(165, 83, 211, 0.45);
-      border-radius: 999px;
-      color: #cba5ef;
-      font-size: 0.8rem;
-    }
-
-    .cta {
-      display: inline-flex;
       align-items: center;
-      gap: 8px;
-      background: linear-gradient(95deg, #4fa8dc, #a84cd6);
-      color: #fff;
-      border: none;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo { color: var(--light); font-weight: 700; letter-spacing: .03em; font-size: 1.58rem; }
+
+    .menu { display: grid; grid-auto-flow: column; gap: 12px; }
+
+    .menu a {
+      color: #e8f6ff;
+      padding: 8px 12px;
       border-radius: 8px;
-      padding: 11px 16px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(37,72,103,0.5);
       font-weight: 600;
-      font-size: 1rem;
+      font-size: .9rem;
+      transition: background .25s ease;
     }
 
-    .cta:hover { filter: brightness(1.05); }
+    .menu a:hover { background: rgba(255,255,255,.18); }
 
-    .input-group {
-      display: grid;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    input, select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(135, 150, 173, 0.35);
-      background: rgba(13, 17, 27, 0.92);
-      color: #e6ebf9;
-      outline: none;
-    }
-
-    input:focus, select:focus {
-      border-color: rgba(68, 167, 213, 0.9);
-      box-shadow: 0 0 0 3px rgba(68, 167, 213, 0.2);
-    }
-
-    .hero-alert {
-      color: #ffdd89;
-      border-left: 3px solid #ffb86c;
-      padding-left: 12px;
-      margin: 10px 0 14px;
-    }
-
-    .quote {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: #bad1eb;
-      border-left: 4px solid #44a7d5;
-      margin: 18px 0;
-      padding-left: 12px;
-    }
-
-    footer {
+    .hero {
+      padding: 56px 0 34px;
       text-align: center;
-      padding: 16px 10px;
-      color: #7d8ca4;
-      border-top: 1px solid rgba(122, 143, 170, 0.16);
-      font-size: 0.9rem;
+      color: #fff;
     }
 
-    @media (max-width: 650px) {
-      header h1 { font-size: 1.8rem; }
-      .section-card { padding: 18px; }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      letter-spacing: .03em;
+      text-shadow: 1px 1px 18px rgba(0,0,0,.3);
+    }
+
+    .hero p {
+      margin: 14px auto 24px;
+      max-width: 770px;
+      font-size: 1.1rem;
+      color: #dcefff;
+    }
+
+    .cta-group { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .btn { border: none; cursor: pointer; border-radius: 999px; font-weight: 700; padding: 12px 24px; transition: transform .18s ease, box-shadow .18s ease; }
+    .btn-primary { background: linear-gradient(120deg, #3e8fea, #03d1f2); color: #fff; }
+    .btn-secondary { background: #fff; color: #0a2f56; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(0,0,0,.25); }
+
+    .section { margin-top: 32px; padding: 22px; border-radius: 18px; background: linear-gradient(140deg, rgba(255,255,255,.32), rgba(9,45,85,.26)); box-shadow: var(--shadow); border: 1px solid rgba(255,255,255,.25); }
+
+    .section h2 { margin: 0 0 12px; color: #fff; font-size: 1.84rem; }
+
+    .section p { margin: 0 0 16px; color: #f9fafe; line-height:1.6; }
+
+    .grid { display: grid; gap: 14px; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); }
+
+    .card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(227, 247, 255, .26);
+      background: rgba(7, 38, 76, .56);
+      box-shadow: 0 8px 28px rgba(0,0,0,.22);
+      backdrop-filter: blur(6px);
+    }
+
+    .card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+
+    .card-body { padding: 14px; }
+
+    .card-body h3 { margin: 0 0 8px; color: #d1edff; }
+
+    .card-body p { margin: 0; font-size: .94rem; color: #dceef8; }
+
+    .video-wrapper { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+    .video-wrapper iframe { width: 100%; min-height: 230px; border: 0; border-radius: 12px; }
+
+    .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 12px; }
+
+    .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; border: 2px solid rgba(255,255,255,.25); }
+
+    .fact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+
+    .fact-list li {
+      background: rgba(255,255,255,.15);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    footer { text-align: center; margin-top: 30px; color: #d8ecff; font-size: .92rem; }
+
+    @media (max-width: 900px) {
+      .hero { padding: 36px 0 20px; }
+      .hero p { padding: 0 8px; }
+      nav { padding: 8px 0; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Leprosy Care Hub</h1>
-    <p>Empowerment through knowledge, early diagnosis, and trusted hospital treatment pathways. Leprosy is curable, and timely care saves lives.</p>
-    <nav>
-      <a href="#about">What is Leprosy?</a>
-      <a href="#why-care">Why Care</a>
-      <a href="#hospitals">Hospitals</a>
-      <a href="#stories">Survivor Stories</a>
-      <a href="#resources">Resources</a>
-    </nav>
-  </header>
+  <div class="page">
+    <header>
+      <nav>
+        <div class="logo">Tribu Hotel</div>
+        <div class="menu">
+          <a href="#hero">Home</a>
+          <a href="#features">Why Tribu</a>
+          <a href="#marine">
+            Marine Facts</a>
+          <a href="#videos">Commercials</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </header>
 
-  <main>
-    <section id="about" class="section-card">
-      <h2>What is Leprosy?</h2>
-      <p>Leprosy (Hansen’s disease) is a chronic infectious disease caused by <strong>Mycobacterium leprae</strong>. It primarily affects the skin, peripheral nerves, eyes, and upper respiratory tract. Left untreated, it can cause disfigurement, nerve damage, and disability, but modern multi-drug therapy (MDT) cures 99% of cases.</p>
-      <div class="hero-alert">Urgent: Early detection is vital. Treatment is free and widely available at government and specialist centers.</div>
-      <ul>
-        <li>Transmission: prolonged close contact with untreated patients, via droplets.</li>
-        <li>Symptoms: hypo-pigmented or reddish skin patches, numbness, muscle weakness.</li>
-        <li>Cure: WHO-recommended MDT in 6–12 months (or longer for advanced disease).</li>
-      </ul>
+    <section id="hero" class="hero">
+      <h1>Welcome to Tribu Hotel: Ocean Luxury Reimagined</h1>
+      <p>Colorful aquatic resort, immersive marine adventures, and world-class coastal rooms surround you with blue waves, coral reefs, and fish that make every stay feel like a splash of fun.</p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="#booking">Book a Stay</a>
+        <a class="btn btn-secondary" href="#videos">Watch Commercials</a>
+      </div>
     </section>
 
-    <section id="why-care" class="section-card">
-      <h2>Why this mission matters</h2>
-      <p>Despite being curable, stigma and lack of access keep many from care. An informed community reduces fear, improves adherence, and restores dignity.</p>
-      <div class="grid">
-        <div class="hospital-card">
-          <h3>Early action wins</h3>
-          <p>95% of cases recover without nerve impairment when detected early.</p>
+    <section id="features" class="section">
+      <h2>Why Tribu Hotel?</h2>
+      <p>Built on the cliff above crystal waters and vibrant reef ecosystems, Tribu Hotel blends artisanal design with sustainability and marine education. Enjoy colorful rooms, onsite scuba, guided snorkel tours, and daily marine conservation workshops.</p>
+
+      <div class="grid cards">
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="Beachfront resort" />
+          <div class="card-body"><h3>Colorful Rooms</h3><p>Bright suites with panoramic ocean views, glass floors, and coral-inspired décor.</p></div>
         </div>
-        <div class="hospital-card">
-          <h3>MDT is reliable</h3>
-          <p>Combination drugs stop the infection and prevent resistance. No need for isolation.</p>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1519817914152-22f777a45756?auto=format&fit=crop&w=800&q=80" alt="Underwater snorkeling" />
+          <div class="card-body"><h3>Marine Adventures</h3><p>Snorkel with tropical fish, dive with turtles, and explore nearby coral gardens.</p></div>
         </div>
-        <div class="hospital-card">
-          <h3>Zero discrimination</h3>
-          <p>Combating myths allows survivors to reintegrate and access consistent treatment.</p>
+        <div class="card">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Ocean conservation" />
+          <div class="card-body"><h3>Conservation Experiences</h3><p>Join our Marine Lab for reef protection, fish ID, and sustainable seafood cooking classes.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="hospitals" class="section-card">
-      <h2>Hospitals and Clinics Near You</h2>
-      <p>Use this simple finder to locate trusted leprosy treatment centers that offer multi-drug therapy, specialist follow-up, and rehabilitation support.</p>
-      <div class="input-group">
-        <input type="text" id="searchCity" placeholder="Enter city or district" />
-        <button class="cta" id="searchBtn">Find hospitals</button>
-      </div>
-      <div id="hospitalResults" style="margin-top:16px;">Search for hospitals above to begin.</div>
-    </section>
-
-    <section id="stories" class="section-card">
-      <h2>Survivor Stories</h2>
-      <p class="quote">“When I learned that leprosy is curable, I felt the heavy shadow lift. The hospital team gave me medicine, care and confidence.” — Aria</p>
-      <p class="quote">“I was afraid of rejection, yet the outreach clinic treated me with respect and my hands began to heal.” — Naveen</p>
-    </section>
-
-    <section id="resources" class="section-card">
-      <h2>Resources and Next Step</h2>
-      <ul>
-        <li>WHO leprosy page: <a href="https://www.who.int/health-topics/leprosy" target="_blank" style="color: #44a7d5;">www.who.int/health-topics/leprosy</a></li>
-        <li>FAQ: When to see a doctor, what to expect from MDT, and how to support social inclusion.</li>
-        <li>Hotline &amp; telemedicine: connect local health workers for remote diagnosis and follow-up.</li>
+    <section id="marine" class="section">
+      <h2>Marine Life Facts</h2>
+      <ul class="fact-list">
+        <li>Clownfish can change sex to become female in a social group. 🐠</li>
+        <li>Corals are animals; each reef supports thousands of fish species. 🪸</li>
+        <li>Sea turtles have been around for 110 million years and return to their hatching beach. 🐢</li>
+        <li>Clean seas absorb CO₂; every piece of plastic removed helps reefs live. 🌊</li>
+        <li>Bioluminescent plankton produce natural blue light visible in night swims. ✨</li>
       </ul>
     </section>
-  </main>
 
-  <footer>
-    <p>&copy; 2026 Leprosy Care Hub • Built for awareness, healing, and inclusion.</p>
-  </footer>
+    <section id="videos" class="section">
+      <h2>Video Commercials</h2>
+      <div class="video-wrapper">
+        <iframe src="https://www.youtube.com/embed/1nR8cW9F5As" title="Tribu Hotel commercial" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <iframe src="https://www.youtube.com/embed/4QYxQjHIBgQ" title="Ocean immersion promo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+    </section>
 
-  <script>
-    const facilities = [
-      { name: 'St. Mercy Specialist Leprosy Centre', location: 'Kigali, Rwanda', phones: ['+250 788 123456'], services: ['MDT', 'Rehabilitation', 'Psychosocial support'] },
-      { name: 'National Skin Disease Hospital', location: 'Mumbai, India', phones: ['+91 22 5000 7777'], services: ['Diagnosis', 'Outpatient MDT', 'Surgery'] },
-      { name: 'Hope Medical Institute', location: 'Nairobi, Kenya', phones: ['+254 20 1234567'], services: ['Community outreach', 'Counseling', 'Prosthetics'] },
-      { name: 'Global Leprosy Care', location: 'São Paulo, Brazil', phones: ['+55 11 3322 4400'], services: ['Advanced therapy', 'Vocational training'] }
-    ];
+    <section id="gallery" class="section">
+      <h2>Picture Gallery</h2>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1528103691035-df634ef0e8a7?auto=format&fit=crop&w=800&q=80" alt="Tribu Hotel lobby" />
+        <img src="https://images.unsplash.com/photo-1558980394-0aef3d3d2f68?auto=format&fit=crop&w=800&q=80" alt="Wildly colorful reef fish" />
+        <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=800&q=80" alt="Hotel ocean terrace" />
+        <img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?auto=format&fit=crop&w=800&q=80" alt="Diving with sea turtles" />
+      </div>
+    </section>
 
-    const hospitalResults = document.getElementById('hospitalResults');
+    <section id="booking" class="section">
+      <h2>Book Your Stay</h2>
+      <p>Ready to splash into your dream ocean vacation? Choose your dates and dive into Tribu Hotel’s all-inclusive package: rooms, dive guide, meals, and eco workshops included.</p>
+      <div class="grid" style="grid-template-columns:minmax(200px,1fr); gap:10px; margin-top:12px;">
+        <a class="btn btn-primary" href="#contact">Contact Reservations</a>
+        <a class="btn btn-secondary" href="#marine">Learn Marine Programs</a>
+      </div>
+    </section>
 
-    function renderHospitals(list) {
-      if (!list.length) {
-        hospitalResults.innerHTML = '<p style="color:#ffb86c">No hospitals found. Try another city or check back soon.</p>';
-        return;
-      }
+    <section id="contact" class="section">
+      <h2>Contact & Location</h2>
+      <p>Tribu Hotel, Coral Bay Drive, Oceanfront District. Email: hello@tribuhotel.example.com | Phone: +234 800 555 TRIBU</p>
+      <p>We are a Vercel-hosted site for easy publishing: <strong>https://your-tribu-site.vercel.app</strong>.</p>
+    </section>
 
-      hospitalResults.innerHTML = '<div class="grid">' + list.map(h => `
-        <div class="hospital-card">
-          <h3>${h.name}</h3>
-          <small>${h.location}</small>
-          <p><strong>Contacts:</strong> ${h.phones.join(', ')}</p>
-          <p>${h.services.map(s => '<span class="pill">'+s+'</span>').join(' ')}</p>
-        </div>
-      `).join('') + '</div>';
-    }
-
-    document.getElementById('searchBtn').addEventListener('click', () => {
-      const query = document.getElementById('searchCity').value.trim().toLowerCase();
-      if (!query) { renderHospitals(facilities); return; }
-      const filtered = facilities.filter(h => h.location.toLowerCase().includes(query) || h.name.toLowerCase().includes(query));
-      renderHospitals(filtered);
-    });
-
-    // Initialize with all facilities
-    renderHospitals(facilities);
-  </script>
+    <footer>
+      © 2026 Tribu Hotel · A splash of fun with responsible marine living
+    </footer>
+  </div>
 </body>
 </html>
