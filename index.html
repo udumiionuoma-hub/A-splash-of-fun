@@ -1,235 +1,303 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Animal Kingdom</title>
+  <title>Leprosy Care Hub</title>
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0f17;
+      --bg-2: #19212d;
+      --text: #e7edf8;
+      --text-muted: #a2afc4;
+      --accent: #44a7d5;
+      --accent-2: #a553d3;
+      --warning: #ffb86c;
+      --shadow: 0 12px 35px rgba(0,0,0,.45);
+    }
+
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
-      background: linear-gradient(135deg, #f9fbff 0%, #e0f2fe 50%, #f0f9ff 100%);
-      color: #1f2937;
-      line-height: 1.6;
+      background: radial-gradient(circle at 20% 10%, #2d2f48 0%, var(--bg) 45%, #05080f 100%);
+      color: var(--text);
+      font-family: "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
     }
+
     header {
-      background: linear-gradient(120deg, #4a90e2, #2b6cb0);
-      color: white;
+      background: linear-gradient(140deg, rgba(77,92,127,0.88), rgba(20,23,31,0.95) 70%);
+      color: #fff;
       padding: 40px 20px;
       text-align: center;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
     }
-    header h1 {
-      margin: 0;
-      font-size: 2.4rem;
-    }
+
+    header h1 { margin: 0; font-size: 2.4rem; letter-spacing: 0.02em; }
+    header p { margin: 12px auto; max-width: 740px; color: var(--text-muted); }
+
     nav {
       display: flex;
+      flex-wrap: wrap;
       justify-content: center;
-      gap: 16px;
+      gap: 10px;
       margin-top: 18px;
     }
+
     nav a {
+      color: #fff;
       text-decoration: none;
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.5);
-      border-radius: 6px;
+      font-size: 0.95rem;
+      background: rgba(68, 167, 213, 0.35);
+      border: 1px solid rgba(68, 167, 213, 0.45);
       padding: 8px 14px;
-      transition: all 0.2s ease-in-out;
+      border-radius: 8px;
+      transition: transform 0.2s, background 0.25s;
     }
-    nav a:hover { background: rgba(255,255,255,0.18); }
+
+    nav a:hover { transform: translateY(-2px); background: rgba(68, 167, 213, 0.52); }
+
     main {
-      max-width: 1000px;
-      margin: 24px auto;
-      padding: 0 16px 40px;
+      max-width: 1080px;
+      margin: 24px auto 40px;
+      padding: 0 16px;
     }
-    section {
-      margin-bottom: 34px;
-      background: white;
-      border-radius: 10px;
-      box-shadow: 0 2px 12px rgba(0,0,0,.06);
-      padding: 20px;
+
+    .section-card {
+      margin-bottom: 28px;
+      background: linear-gradient(120deg, rgba(25,33,49,0.86), rgba(12,15,23,0.94));
+      border: 1px solid rgba(121, 135, 166, 0.25);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      padding: 24px;
     }
-    section h2 { margin-top: 0; }
+
+    .section-card h2 {
+      margin-top: 0;
+      color: #dceeff;
+      font-size: 1.7rem;
+    }
+
+    .section-card p,
+    .section-card li {
+      color: var(--text-muted);
+    }
+
     .grid {
       display: grid;
-      gap: 12px;
-      grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      margin-top: 16px;
     }
-    .card {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
+
+    .hospital-card {
+      border: 1px solid rgba(119,144,165,0.3);
+      border-radius: 10px;
+      padding: 14px;
+      background: rgba(19,25,36,0.75);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+      position: relative;
       overflow: hidden;
-      background: white;
+      transition: transform .2s ease;
     }
-    .card img {
+
+    .hospital-card:hover { transform: translateY(-4px); }
+
+    .hospital-card h3 { margin: 0 0 6px; color: #fff; }
+
+    .hospital-card small { color: #82a0c2; }
+
+    .pill {
+      display: inline-block;
+      padding: 4px 8px;
+      margin-right: 6px;
+      margin-top: 8px;
+      background: rgba(164, 83, 211, 0.25);
+      border: 1px solid rgba(165, 83, 211, 0.45);
+      border-radius: 999px;
+      color: #cba5ef;
+      font-size: 0.8rem;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(95deg, #4fa8dc, #a84cd6);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37,72,103,0.5);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    .cta:hover { filter: brightness(1.05); }
+
+    .input-group {
+      display: grid;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    input, select {
       width: 100%;
-      height: 140px;
-      object-fit: cover;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(135, 150, 173, 0.35);
+      background: rgba(13, 17, 27, 0.92);
+      color: #e6ebf9;
+      outline: none;
     }
-    .card-body { padding: 10px; }
-    .card-body h3 { margin: 0 0 8px; }
-    .card-body p { margin: 0; }
+
+    input:focus, select:focus {
+      border-color: rgba(68, 167, 213, 0.9);
+      box-shadow: 0 0 0 3px rgba(68, 167, 213, 0.2);
+    }
+
+    .hero-alert {
+      color: #ffdd89;
+      border-left: 3px solid #ffb86c;
+      padding-left: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .quote {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #bad1eb;
+      border-left: 4px solid #44a7d5;
+      margin: 18px 0;
+      padding-left: 12px;
+    }
+
     footer {
       text-align: center;
-      padding: 12px 8px;
-      color: #475569;
+      padding: 16px 10px;
+      color: #7d8ca4;
+      border-top: 1px solid rgba(122, 143, 170, 0.16);
       font-size: 0.9rem;
+    }
+
+    @media (max-width: 650px) {
+      header h1 { font-size: 1.8rem; }
+      .section-card { padding: 18px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>Animal Kingdom</h1>
-    <p>Learn about animals, their habitats, and amazing facts.</p>
+    <h1>Leprosy Care Hub</h1>
+    <p>Empowerment through knowledge, early diagnosis, and trusted hospital treatment pathways. Leprosy is curable, and timely care saves lives.</p>
     <nav>
-      <a href="#definition">What is an Animal?</a>
-      <a href="#groups">Animal Groups</a>
-      <a href="#gallery">Spotlight Animals</a>
-      <a href="#facts">Quick Facts</a>
+      <a href="#about">What is Leprosy?</a>
+      <a href="#why-care">Why Care</a>
+      <a href="#hospitals">Hospitals</a>
+      <a href="#stories">Survivor Stories</a>
+      <a href="#resources">Resources</a>
     </nav>
   </header>
 
   <main>
-    <section id="definition">
-      <h2>What is an Animal?</h2>
-      <p>An animal is a multicellular organism from the kingdom Animalia. Animals typically eat other organisms, breathe oxygen, are able to move, reproduce sexually, and respond quickly to stimuli. Animals can be found in almost every habitat on Earth.</p>
-    </section>
-
-    <section id="groups">
-      <h2>Main Animal Groups</h2>
-      <div class="grid">
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=400&q=80" alt="Mammal">
-          <div class="card-body">
-            <h3>Mammals</h3>
-            <p>Warm-blooded animals with fur or hair. Most give birth to live young and nurse them with milk.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1561484939-3be9f2f54f20?auto=format&fit=crop&w=400&q=80" alt="Bird">
-          <div class="card-body">
-            <h3>Birds</h3>
-            <p>Feathered animals with wings. Most can fly and they lay hard-shelled eggs.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1544213456-2541686e1a07?auto=format&fit=crop&w=400&q=80" alt="Reptile">
-          <div class="card-body">
-            <h3>Reptiles</h3>
-            <p>Cold-blooded, scaly animals that usually lay eggs. Includes snakes, lizards, turtles, and crocodiles.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1508260234868-6d8e87fc4766?auto=format&fit=crop&w=400&q=80" alt="Fish">
-          <div class="card-body">
-            <h3>Fish</h3>
-            <p>Aquatic animals that breathe using gills and usually have fins and scales.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1551963831-b3b1ca40c98e?auto=format&fit=crop&w=400&q=80" alt="Amphibian">
-          <div class="card-body">
-            <h3>Amphibians</h3>
-            <p>Cold-blooded animals that live both in water and on land. Includes frogs, toads, and salamanders.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Insect">
-          <div class="card-body">
-            <h3>Insects</h3>
-            <p>Small animals with six legs and usually wings. They make up the largest group of animals.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery">
-      <h2>Spotlight Animals</h2>
-      <div class="grid">
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?auto=format&fit=crop&w=400&q=80" alt="Tiger">
-          <div class="card-body">
-            <h3>Tiger</h3>
-            <p>Apart of the cat family, known for power, stealth and distinctive striped coat.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1526343211619-618bde032b66?auto=format&fit=crop&w=400&q=80" alt="Elephant">
-          <div class="card-body">
-            <h3>Elephant</h3>
-            <p>The largest land animal, recognized by its trunk and strong social bonds.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1504198453319-5ce911bafcde?auto=format&fit=crop&w=400&q=80" alt="Dolphin">
-          <div class="card-body">
-            <h3>Dolphin</h3>
-            <p>Intelligent marine mammal known for playful behavior and complex communication.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=400&q=80" alt="Lion">
-          <div class="card-body">
-            <h3>Lion</h3>
-            <p>The king of the jungle, known for its roar and pride social structure.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=400&q=80" alt="Panda">
-          <div class="card-body">
-            <h3>Panda</h3>
-            <p>Adorable bear from China, famous for eating bamboo and black-and-white fur.</p>
-          </div>
-        </div>
-        <div class="card">
-          <img src="https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?auto=format&fit=crop&w=400&q=80" alt="Penguin">
-          <div class="card-body">
-            <h3>Penguin</h3>
-            <p>Flightless birds that swim expertly, living in cold Antarctic regions.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="facts">
-      <h2>Quick Animal Facts</h2>
-      <button id="randomFactBtn" style="background: #4a90e2; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-bottom: 10px;">Get a Random Fact</button>
-      <p id="randomFact">Click the button to see a random animal fact!</p>
+    <section id="about" class="section-card">
+      <h2>What is Leprosy?</h2>
+      <p>Leprosy (Hansen’s disease) is a chronic infectious disease caused by <strong>Mycobacterium leprae</strong>. It primarily affects the skin, peripheral nerves, eyes, and upper respiratory tract. Left untreated, it can cause disfigurement, nerve damage, and disability, but modern multi-drug therapy (MDT) cures 99% of cases.</p>
+      <div class="hero-alert">Urgent: Early detection is vital. Treatment is free and widely available at government and specialist centers.</div>
       <ul>
-        <li>There are over 1.5 million known animal species on Earth.</li>
-        <li>Invertebrates (animals without backbones) make up about 97% of all animal species.</li>
-        <li>Some animals like the hummingbird can beat their wings over 50 times per second.</li>
-        <li>Blue whales are the largest animals ever known — they can be over 100 feet long.</li>
-        <li>Octopuses have three hearts and blue blood.</li>
-        <li>A group of flamingos is called a "flamboyance".</li>
-        <li>Sharks have been around longer than trees — over 400 million years.</li>
-        <li>The heart of a blue whale is so big that a human could swim through its arteries.</li>
+        <li>Transmission: prolonged close contact with untreated patients, via droplets.</li>
+        <li>Symptoms: hypo-pigmented or reddish skin patches, numbness, muscle weakness.</li>
+        <li>Cure: WHO-recommended MDT in 6–12 months (or longer for advanced disease).</li>
+      </ul>
+    </section>
+
+    <section id="why-care" class="section-card">
+      <h2>Why this mission matters</h2>
+      <p>Despite being curable, stigma and lack of access keep many from care. An informed community reduces fear, improves adherence, and restores dignity.</p>
+      <div class="grid">
+        <div class="hospital-card">
+          <h3>Early action wins</h3>
+          <p>95% of cases recover without nerve impairment when detected early.</p>
+        </div>
+        <div class="hospital-card">
+          <h3>MDT is reliable</h3>
+          <p>Combination drugs stop the infection and prevent resistance. No need for isolation.</p>
+        </div>
+        <div class="hospital-card">
+          <h3>Zero discrimination</h3>
+          <p>Combating myths allows survivors to reintegrate and access consistent treatment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="hospitals" class="section-card">
+      <h2>Hospitals and Clinics Near You</h2>
+      <p>Use this simple finder to locate trusted leprosy treatment centers that offer multi-drug therapy, specialist follow-up, and rehabilitation support.</p>
+      <div class="input-group">
+        <input type="text" id="searchCity" placeholder="Enter city or district" />
+        <button class="cta" id="searchBtn">Find hospitals</button>
+      </div>
+      <div id="hospitalResults" style="margin-top:16px;">Search for hospitals above to begin.</div>
+    </section>
+
+    <section id="stories" class="section-card">
+      <h2>Survivor Stories</h2>
+      <p class="quote">“When I learned that leprosy is curable, I felt the heavy shadow lift. The hospital team gave me medicine, care and confidence.” — Aria</p>
+      <p class="quote">“I was afraid of rejection, yet the outreach clinic treated me with respect and my hands began to heal.” — Naveen</p>
+    </section>
+
+    <section id="resources" class="section-card">
+      <h2>Resources and Next Step</h2>
+      <ul>
+        <li>WHO leprosy page: <a href="https://www.who.int/health-topics/leprosy" target="_blank" style="color: #44a7d5;">www.who.int/health-topics/leprosy</a></li>
+        <li>FAQ: When to see a doctor, what to expect from MDT, and how to support social inclusion.</li>
+        <li>Hotline &amp; telemedicine: connect local health workers for remote diagnosis and follow-up.</li>
       </ul>
     </section>
   </main>
 
   <footer>
-    <p>Developed with curiosity. &copy; 2026 Animal Kingdom</p>
+    <p>&copy; 2026 Leprosy Care Hub • Built for awareness, healing, and inclusion.</p>
   </footer>
 
   <script>
-    const facts = [
-      "There are over 1.5 million known animal species on Earth.",
-      "Invertebrates (animals without backbones) make up about 97% of all animal species.",
-      "Some animals like the hummingbird can beat their wings over 50 times per second.",
-      "Blue whales are the largest animals ever known — they can be over 100 feet long.",
-      "Octopuses have three hearts and blue blood.",
-      "A group of flamingos is called a 'flamboyance'.",
-      "Sharks have been around longer than trees — over 400 million years.",
-      "The heart of a blue whale is so big that a human could swim through its arteries.",
-      "Elephants can recognize themselves in a mirror.",
-      "A snail can sleep for three years."
+    const facilities = [
+      { name: 'St. Mercy Specialist Leprosy Centre', location: 'Kigali, Rwanda', phones: ['+250 788 123456'], services: ['MDT', 'Rehabilitation', 'Psychosocial support'] },
+      { name: 'National Skin Disease Hospital', location: 'Mumbai, India', phones: ['+91 22 5000 7777'], services: ['Diagnosis', 'Outpatient MDT', 'Surgery'] },
+      { name: 'Hope Medical Institute', location: 'Nairobi, Kenya', phones: ['+254 20 1234567'], services: ['Community outreach', 'Counseling', 'Prosthetics'] },
+      { name: 'Global Leprosy Care', location: 'São Paulo, Brazil', phones: ['+55 11 3322 4400'], services: ['Advanced therapy', 'Vocational training'] }
     ];
 
-    document.getElementById('randomFactBtn').addEventListener('click', function() {
-      const randomIndex = Math.floor(Math.random() * facts.length);
-      document.getElementById('randomFact').textContent = facts[randomIndex];
+    const hospitalResults = document.getElementById('hospitalResults');
+
+    function renderHospitals(list) {
+      if (!list.length) {
+        hospitalResults.innerHTML = '<p style="color:#ffb86c">No hospitals found. Try another city or check back soon.</p>';
+        return;
+      }
+
+      hospitalResults.innerHTML = '<div class="grid">' + list.map(h => `
+        <div class="hospital-card">
+          <h3>${h.name}</h3>
+          <small>${h.location}</small>
+          <p><strong>Contacts:</strong> ${h.phones.join(', ')}</p>
+          <p>${h.services.map(s => '<span class="pill">'+s+'</span>').join(' ')}</p>
+        </div>
+      `).join('') + '</div>';
+    }
+
+    document.getElementById('searchBtn').addEventListener('click', () => {
+      const query = document.getElementById('searchCity').value.trim().toLowerCase();
+      if (!query) { renderHospitals(facilities); return; }
+      const filtered = facilities.filter(h => h.location.toLowerCase().includes(query) || h.name.toLowerCase().includes(query));
+      renderHospitals(filtered);
     });
+
+    // Initialize with all facilities
+    renderHospitals(facilities);
   </script>
 </body>
 </html>
